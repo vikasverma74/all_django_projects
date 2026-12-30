@@ -33,7 +33,7 @@
                         </label>
 
                         <input type="text"
-                               name="first_name"
+                               name="firstName"
                                class="form-control"
                                placeholder="Enter first name here"
                                value="{{ form.first_name|default_if_none:'' }}">
@@ -72,7 +72,7 @@
                             </tr>
                         </thead>
 
-                        <tbody>
+                        <body>
 
                             {% for l in form.list %}
                             <tr>
@@ -111,7 +111,7 @@
                             </tr>
                             {% endfor %}
 
-                        </tbody>
+                        </body>
 
                     </table>
 
@@ -186,8 +186,9 @@
     </div>
 
 </div>
-
 {% include 'footer.html' %}
+
+
 
 </body>
 </html>

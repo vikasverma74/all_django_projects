@@ -20,20 +20,20 @@
                 <div class="card-header bg-primary text-white text-center py-3">
                     <h4 class="mb-0">
                         {% if form.id > 0 %}
-                        Update Marksheet
+                            Update Marksheet
                         {% else %}
-                        Add Marksheet
+                            Add Marksheet
                         {% endif %}
                     </h4>
                 </div>
 
                 <div class="card-body p-3 p-md-4">
 
-                    <!-- Success / Error Message -->
+                    <!-- Message -->
                     {% if form.message %}
-                    <div class="alert {% if form.error %}alert-danger{% else %}alert-success{% endif %} text-center py-2">
-                        {{ form.message }}
-                    </div>
+                        <div class="alert {% if form.error %}alert-danger{% else %}alert-success{% endif %} text-center py-2">
+                            {{ form.message }}
+                        </div>
                     {% endif %}
 
                     <form method="POST" autocomplete="off">

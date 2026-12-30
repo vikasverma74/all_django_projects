@@ -8,6 +8,7 @@ class UserListCtl(BaseCtl):
 
     def request_to_form(self, request):
         self.form['first_name'] = request.POST.get('firstName')
+        self.form['last_name'] = request.POST.get('lastName')
 
     def display(self,request,params = {}):
         self.form['list'] = self.get_service().search(self.form)

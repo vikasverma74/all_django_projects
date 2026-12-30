@@ -45,12 +45,18 @@ class SubjectCtl(BaseCtl):
     def input_validation(self, request):
         input_error = self.form['input_error']
         input_error['error'] = False
+
         if (DataValidator.is_null(request.POST.get("name", ''))):
             input_error['name'] = 'name is required'
             input_error['error'] = True
+        elif not DataValidator.is_alphabet(request.POST.get('name', '')):
+            input_error['name'] = 'Name should be in alphabet'
+            input_error['error'] = True
+
         if (DataValidator.is_null(request.POST.get("description", ''))):
             input_error['description'] = 'description is required'
             input_error['error'] = True
+
         if (DataValidator.is_null(self.form['course_id']) or request.POST.get("courseId") == "0"):
             input_error['course_id'] = 'Course is required'
             input_error['error'] = True

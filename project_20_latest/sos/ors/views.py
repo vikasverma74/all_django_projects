@@ -20,9 +20,12 @@ from .ctl.marksheet_ctl import MarksheetCtl
 from .ctl.marksheet_list_ctl import MarksheetListCtl
 from .ctl.forget_password_ctl import ForgetPasswordCtl
 from .ctl.change_password_ctl import ChangePasswordCtl
+from .ctl.employee_ctl import EmployeeCtl
+from .ctl.employee_list_ctl import EmployeeListCtl
+from .ctl.my_profile_ctl import MyProfileCtl
 
 def welcome(request):
-    return render(request, 'welcome.html')
+    return render(request, 'Welcome.html')
 
 
 def user_logout(request):

@@ -48,6 +48,34 @@
                         </button>
                     </div>
 
+            <!-- Search Form -->
+<!--            <form method="POST">-->
+<!--                {% csrf_token %}-->
+
+<!--                <div class="row g-2 align-items-end mb-4">-->
+
+<!--                    <div class="col-12 col-md-5">-->
+<!--                        <label class="form-label fw-semibold">-->
+<!--                            last Name-->
+<!--                        </label>-->
+
+<!--                        <input type="text"-->
+<!--                               name="lastName"-->
+<!--                               class="form-control"-->
+<!--                               placeholder="Enter last name here"-->
+<!--                               value="{{ form.last_name|default_if_none:'' }}">-->
+<!--                    </div>-->
+
+<!--                    <div class="col-12 col-md-auto">-->
+<!--                        <button type="submit"-->
+<!--                                name="operation"-->
+<!--                                value="search"-->
+<!--                                class="btn btn-primary w-100">-->
+<!--                            Search-->
+<!--                        </button>-->
+<!--                    </div>-->
+
+
 <!--                    <div class="col-12 col-md-auto">-->
 <!--                        <a href="/ors/UserList/"-->
 <!--                           class="btn btn-outline-secondary w-100">-->
@@ -153,7 +181,7 @@
                         </span>
 
                         <button type="submit"
-                                name="operation"
+                                 name="operation"
                                 value="next"
                                 class="btn btn-outline-primary"
                                 {% if not form.has_next %}disabled{% endif %}>
@@ -185,6 +213,7 @@
     </div>
 
 </div>
+{% include 'footer.html' %}
 
 </body>
 </html>

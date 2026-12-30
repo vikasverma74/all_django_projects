@@ -12,14 +12,21 @@ class RoleCtl(BaseCtl):
         operation = request.POST.get('operation', '')
         if operation == 'reset':
             return False
+
         input_error = self.form.get("input_error")
         input_error['error'] = False
+
         if (DataValidator.is_null(request.POST.get("name", ''))):
             input_error['name'] = 'Name is required'
             input_error['error'] = True
-        if (DataValidator.is_null(request.POST.get("description", ''))):
-            input_error['description'] = 'Description is required'
+        elif not DataValidator.is_alphabet(request.POST.get('name', '')):
+            input_error['name'] = 'Name should be in alphabet'
             input_error['error'] = True
+
+        if (DataValidator.is_null(request.POST.get("description", ''))):
+            input_error['des cription'] = 'Description is required'
+            input_error['error'] = True
+
         return input_error['error']
 
     def request_to_form(self, request):

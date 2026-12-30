@@ -20,6 +20,15 @@ class User(DropdownItem, models.Model):
     role_id = models.IntegerField()
     role_name = models.CharField(max_length=50)
 
+    def to_json(self):
+        return {
+            "id": self.id,
+            "first_name": self.first_name,
+            "last_name": self.last_name,
+            "login_id": self.login_id,
+            "role_name": self.role_name,
+        }
+
     def get_key(self):
         return self.id
 
@@ -136,4 +145,18 @@ class Marksheet(models.Model):
 
     class Meta:
         db_table = 'sos_marksheet'
+
+class Employee(models.Model):
+    attendance_id = models.IntegerField()
+    employee_id = models.IntegerField()
+    date = models.DateField()
+    checkIn = models.TimeField()
+    status = models.CharField(max_length=50)
+
+    class Meta:
+        db_table = 'sos_employee'
+
+
+
+
 

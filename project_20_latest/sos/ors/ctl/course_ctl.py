@@ -11,15 +11,22 @@ class CourseCtl(BaseCtl):
     def input_validation(self, request):
         input_error = self.form.get("input_error")
         input_error['error'] = False
+
         if (DataValidator.is_null(request.POST.get("name", ''))):
             input_error['name'] = 'Name is required'
             input_error['error'] = True
+        elif not DataValidator.is_alphabet(request.POST.get('name', '')):
+            input_error['name'] = 'Name should be in alphabet'
+            input_error['error'] = True
+
         if (DataValidator.is_null(request.POST.get("description", ''))):
             input_error['description'] = 'description is required'
             input_error['error'] = True
+
         if (DataValidator.is_null(request.POST.get("duration", ''))):
             input_error['duration'] = 'duration is required'
             input_error['error'] = True
+
         return input_error['error']
 
     def request_to_form(self, request):

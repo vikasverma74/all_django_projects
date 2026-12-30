@@ -24,20 +24,37 @@ class MarksheetCtl(BaseCtl):
     def input_validation(self, request):
         input_error = self.form.get("input_error")
         input_error['error'] = False
+
         if (DataValidator.is_null(request.POST.get("roll_number", ''))):
             input_error['roll_number'] = 'roll_number is required'
             input_error['error'] = True
+        elif not DataValidator.is_roll(request.POST.get('roll_number', '')):
+            input_error['roll_number'] = 'rollNumber should be in number only'
+            input_error['error'] = True
+
         if (DataValidator.is_null(self.form['student_id']) or request.POST.get("studentId") == "0"):
             input_error['student_id'] = 'Student name is required'
             input_error['error'] = True
+
         if (DataValidator.is_null(request.POST.get("physics", ''))):
-            input_error['physics'] = 'physics is required'
+            input_error['physics'] = 'Physics is required'
             input_error['error'] = True
+        elif not DataValidator.is_check(request.POST.get('physics', '')):
+            input_error['physics'] = 'marks should be in 0 to 100'
+            input_error['error'] = True
+
         if (DataValidator.is_null(request.POST.get("chemistry", ''))):
-            input_error['chemistry'] = 'chemistry is required'
+            input_error['chemistry'] = 'Chemistry is required'
             input_error['error'] = True
+        elif not DataValidator.is_check(request.POST.get('chemistry', '')):
+            input_error['chemistry'] = 'marks should be in 0 to 100'
+            input_error['error'] = True
+
         if (DataValidator.is_null(request.POST.get("maths", ''))):
-            input_error['maths'] = 'maths is required'
+            input_error['maths'] = 'Maths is required'
+            input_error['error'] = True
+        elif not DataValidator.is_check(request.POST.get('maths', '')):
+            input_error['maths'] = 'marks should be in 0 to 100'
             input_error['error'] = True
         return input_error['error']
 

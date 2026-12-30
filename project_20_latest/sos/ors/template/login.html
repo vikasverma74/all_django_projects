@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -33,6 +34,13 @@
 
                     <!-- Card Body -->
                     <div class="card-body p-4">
+
+                        <!-- Session Expired Message -->
+                        {% if message %}
+                            <div class="alert alert-danger text-center">
+                                {{ message }}
+                            </div>
+                        {% endif %}
 
                         <!-- Success / Error Message -->
                         {% if form.message %}
@@ -112,7 +120,7 @@
                                 <a href="/ors/ForgetPassword/"
                                    class="text-decoration-none">
 
-                                    Forgot Password?
+                                    Forget Password?
 
                                 </a>
 
@@ -160,6 +168,8 @@
         </div>
 
     </div>
+
+    {% include 'footer.html' %}
 
 </body>
 </html>

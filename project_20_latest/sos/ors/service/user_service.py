@@ -72,11 +72,10 @@ class UserService(BaseService):
                 'password': user.password
             }
 
-            details.text = EmailBuilder.forgot_password(params)
+            details.text =  EmailBuilder.forgot_password(params)
 
             EmailService.send(details)
 
         else:
             raise Exception('Login Id Incorrect')
-
 

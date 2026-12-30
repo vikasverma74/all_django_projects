@@ -66,30 +66,57 @@ class UserCtl(BaseCtl):
     def input_validation(self, request):
         input_error = self.form['input_error']
         input_error['error'] = False
+
         if (DataValidator.is_null(request.POST.get("firstName", ''))):
             input_error['first_name'] = 'First Name is required'
             input_error['error'] = True
+        elif not DataValidator.is_alphabet(request.POST.get('firstName', '')):
+            input_error['first_name'] = 'First Name should be alphabet'
+            input_error['error'] = True
+
         if (DataValidator.is_null(request.POST.get("lastName", ''))):
             input_error['last_name'] = 'Last Name is required'
             input_error['error'] = True
-        if (DataValidator.is_null(request.POST.get("loginId", ''))):
+        elif not DataValidator.is_alphabet(request.POST.get('lastName', '')):
+            input_error['last_name'] = 'Last Name should be in alphabet'
+            input_error['error'] = True
+
+        if DataValidator.is_null(request.POST.get('loginId', '')):
             input_error['login_id'] = 'Login ID is required'
             input_error['error'] = True
-        if (DataValidator.is_null(request.POST.get("password", ''))):
+
+        elif not DataValidator.is_email(request.POST.get("loginId", '')):
+            input_error['login_id'] = 'Use Valid login id ex:- abc@gmail.com'
+            input_error['error'] = True
+
+        if DataValidator.is_null(request.POST.get('password', '')):
             input_error['password'] = 'Password is required'
             input_error['error'] = True
-        if (DataValidator.is_null(request.POST.get("dob", ''))):
+
+        elif not DataValidator.is_password(request.POST.get("password", '')):
+            input_error['password'] = 'Password must be 8+ characters with a letter, number, and symbol.'
+            input_error['error'] = True
+
+        if DataValidator.is_null(request.POST.get('dob', '')):
             input_error['dob'] = 'DOB is required'
             input_error['error'] = True
+
+        elif not DataValidator.is_dob(request.POST.get("dob", '')):
+            input_error['dob'] = 'Age must 18 years'
+            input_error['error'] = True
+
         if (DataValidator.is_null(request.POST.get("address", ''))):
             input_error['address'] = 'Address is required'
             input_error['error'] = True
+
         if (DataValidator.is_null(self.form['gender']) or request.POST.get("gender") == "0"):
             input_error['gender'] = 'Gender is required'
             input_error['error'] = True
+
         if (DataValidator.is_null(self.form['role_id']) or request.POST.get("roleId") == "0"):
             input_error['role_id'] = 'Role is required'
             input_error['error'] = True
+
         return input_error['error']
 
     def display(self, request, params={}):

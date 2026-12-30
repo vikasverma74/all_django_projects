@@ -54,21 +54,42 @@ class StudentCtl(BaseCtl):
     def input_validation(self, request):
         input_error = self.form['input_error']
         input_error['error'] = False
+
         if (DataValidator.is_null(request.POST.get("firstName", ''))):
             input_error['first_name'] = 'First Name is required'
             input_error['error'] = True
+        elif not DataValidator.is_alphabet(request.POST.get('firstName', '')):
+            input_error['first_name'] = 'First Name should be in alphabet'
+            input_error['error'] = True
+
         if (DataValidator.is_null(request.POST.get("lastName", ''))):
             input_error['last_name'] = 'Last Name is required'
             input_error['error'] = True
-        if (DataValidator.is_null(request.POST.get("dob", ''))):
+        elif not DataValidator.is_alphabet(request.POST.get('lastName', '')):
+            input_error['last_name'] = 'Last Name should be in alphabet'
+            input_error['error'] = True
+
+        if DataValidator.is_null(request.POST.get('dob', '')):
             input_error['dob'] = 'DOB is required'
             input_error['error'] = True
-        if (DataValidator.is_null(request.POST.get("mobile_number", ''))):
-            input_error['mobile_number'] = 'mobile no. is required'
+        elif not DataValidator.is_dob(request.POST.get("dob", "")):
+            input_error["dob"] = "Age must be atleast 18 years"
+            input_error["error"] = True
+
+        if DataValidator.is_null(request.POST.get('mobile_number', '')):
+            input_error['mobile_number'] = 'Mobile Number is required'
             input_error['error'] = True
-        if (DataValidator.is_null(request.POST.get("email", ''))):
-            input_error['email'] = 'email is required'
+        elif not DataValidator.is_mobile(request.POST.get("mobile_number", "")):
+            input_error["mobile_number"] = "Enter a valid 10-digit mobile number."
+            input_error["error"] = True
+
+        if DataValidator.is_null(request.POST.get('email', '')):
+            input_error['email'] = 'Email is required'
             input_error['error'] = True
+        elif not DataValidator.is_email(request.POST.get("email", "")):
+            input_error["email"] = "Use Valid Email ex:- abc@gmail.com"
+            input_error["error"] = True
+
         if (DataValidator.is_null(self.form['college_id']) or request.POST.get("collegeId") == "0"):
             input_error['college_id'] = 'college is required'
             input_error['error'] = True
